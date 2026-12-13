@@ -13,13 +13,17 @@ ensure_schema_columns(engine)
 
 app = FastAPI(title="GoShop E-Commerce API", version="2.0.0")
 
+
 allowed_origins = [
     "http://localhost:5173",
     "http://127.0.0.1:5173",
+    "https://goshop-ecommerce.vercel.app",
 ]
+
 frontend_url = os.getenv("FRONTEND_URL")
 if frontend_url:
     allowed_origins.append(frontend_url.rstrip("/"))
+
 
 app.add_middleware(
     CORSMiddleware,
