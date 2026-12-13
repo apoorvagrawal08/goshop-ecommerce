@@ -243,7 +243,7 @@ function AdminPage() {
       </div>
 
       {/* Tabs */}
-      <div className="mt-8 flex gap-2 border-b border-slate-200">
+      <div className="mt-8 flex gap-2 overflow-x-auto border-b border-slate-200">
         <button
           type="button"
           onClick={() => setActiveTab("products")}

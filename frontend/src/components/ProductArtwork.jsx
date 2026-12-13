@@ -20,7 +20,7 @@ function ProductArtwork({ product, className = "h-full w-full" }) {
         alt={product.name}
         loading="lazy"
         onError={() => setImgFailed(true)}
-        className={`${className} object-cover`}
+        className={`${className} object-contain p-2`}
       />
     );
   }

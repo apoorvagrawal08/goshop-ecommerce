@@ -67,7 +67,7 @@ function ProductCard({ product }) {
         )}
       </Link>
 
-      <div className="flex flex-1 flex-col p-4 sm:p-5">
+      <div className="flex flex-1 flex-col p-3 sm:p-5">
         <div className="flex items-center justify-between gap-2">
           <div className="flex items-center gap-1 text-amber-500">
             <StarIcon className="h-3.5 w-3.5" />
@@ -75,24 +75,24 @@ function ProductCard({ product }) {
               {(product.rating ?? 4.5).toFixed(1)}
             </span>
           </div>
-          <span className="text-xs text-[#737373]">
-            {outOfStock ? "Unavailable" : `${product.stock} in stock`}
+          <span className="text-[11px] text-[#737373] sm:text-xs">
+            {outOfStock ? "Unavailable" : `${product.stock} left`}
           </span>
         </div>
 
         <Link
           to={`/products/${product.id}`}
-          className="mt-2 font-display text-base font-bold text-[#252525] transition group-hover:text-[#FF6B4A] line-clamp-1"
+          className="mt-1.5 font-display text-sm font-bold text-[#252525] transition group-hover:text-[#FF6B4A] line-clamp-1 sm:mt-2 sm:text-base"
         >
           {product.name}
         </Link>
 
-        <p className="mt-1 line-clamp-2 min-h-10 text-xs leading-relaxed text-[#737373]">
+        <p className="mt-1 hidden line-clamp-2 min-h-10 text-xs leading-relaxed text-[#737373] sm:block">
           {product.description || "Crafted for everyday durability and minimalist style."}
         </p>
 
-        <div className="mt-4 flex items-center justify-between gap-3 border-t border-[#E8E5DF] pt-4">
-          <span className="font-display text-lg font-extrabold text-[#252525]">
+        <div className="mt-3 flex flex-col gap-2.5 border-t border-[#E8E5DF] pt-3 sm:mt-4 sm:flex-row sm:items-center sm:justify-between sm:gap-3 sm:pt-4">
+          <span className="font-display text-base font-extrabold text-[#252525] sm:text-lg">
             {formatPrice(product.price)}
           </span>
 
@@ -100,7 +100,7 @@ function ProductCard({ product }) {
             type="button"
             onClick={handleAdd}
             disabled={outOfStock || adding}
-            className={`inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-semibold transition ${
+            className={`inline-flex min-h-[38px] w-full items-center justify-center gap-1.5 rounded-xl px-3 py-2 text-xs font-semibold transition sm:w-auto sm:px-3.5 ${
               outOfStock
                 ? "cursor-not-allowed bg-[#EDEAE4] text-[#737373]"
                 : justAdded

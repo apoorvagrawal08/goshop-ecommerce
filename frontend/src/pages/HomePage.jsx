@@ -79,17 +79,17 @@ function HomePage() {
               <SparklesIcon className="h-3.5 w-3.5 text-[#FF6B4A]" />
               New Season Collection
             </span>
-            <h1 className="mt-5 font-display text-4xl font-extrabold tracking-tight text-[#252525] sm:text-5xl lg:text-6xl">
+            <h1 className="mt-4 font-display text-3xl font-extrabold tracking-tight text-[#252525] sm:mt-5 sm:text-5xl lg:text-6xl">
               Elevate your everyday essentials.
             </h1>
-            <p className="mt-5 max-w-xl text-base leading-relaxed text-[#737373] sm:text-lg">
+            <p className="mt-4 max-w-xl text-sm leading-relaxed text-[#737373] sm:mt-5 sm:text-lg">
               Discover precision-crafted audio, minimalist apparel, and timeless
               accessories designed for effortless daily use.
             </p>
-            <div className="mt-8 flex flex-wrap items-center gap-4">
+            <div className="mt-6 flex flex-col gap-3 sm:mt-8 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
               <a
                 href="#catalog"
-                className="inline-flex items-center gap-2 rounded-xl bg-[#FF6B4A] px-6 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-[#E95738]"
+                className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl bg-[#FF6B4A] px-6 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-[#E95738] sm:w-auto"
               >
                 Shop Collection
                 <ArrowRightIcon className="h-4 w-4" />
@@ -97,7 +97,7 @@ function HomePage() {
               {user?.is_admin ? (
                 <Link
                   to="/admin"
-                  className="inline-flex items-center gap-2 rounded-xl border border-[#E8E5DF] bg-white px-5 py-3 text-sm font-semibold text-[#252525] transition hover:bg-[#EDEAE4]"
+                  className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl border border-[#E8E5DF] bg-white px-5 py-3 text-sm font-semibold text-[#252525] transition hover:bg-[#EDEAE4] sm:w-auto"
                 >
                   Open Admin Dashboard
                 </Link>
@@ -105,7 +105,7 @@ function HomePage() {
                 <a
                   href="#catalog"
                   onClick={() => setSelectedCategory("All")}
-                  className="inline-flex items-center gap-2 rounded-xl border border-[#E8E5DF] bg-white px-5 py-3 text-sm font-semibold text-[#252525] transition hover:bg-[#EDEAE4]"
+                  className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl border border-[#E8E5DF] bg-white px-5 py-3 text-sm font-semibold text-[#252525] transition hover:bg-[#EDEAE4] sm:w-auto"
                 >
                   Browse {products.length || "All"} Products
                 </a>
@@ -352,7 +352,7 @@ function HomePage() {
             </div>
           </div>
         ) : (
-          <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-8 grid grid-cols-2 gap-3 sm:gap-5 md:grid-cols-3 lg:grid-cols-4 lg:gap-6">
             {filteredProducts.map((product) => (
               <ProductCard key={product.id} product={product} />
             ))}
