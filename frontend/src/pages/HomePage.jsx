@@ -115,33 +115,33 @@ function HomePage() {
 
           {/* Left-to-right Product Carousel */}
           <div
-            className="lg:col-span-6"
+            className="min-w-0 w-full lg:col-span-6"
             onMouseEnter={() => setIsPaused(true)}
             onMouseLeave={() => setIsPaused(false)}
           >
             {carouselProducts.length > 0 ? (
-              <div className="relative overflow-hidden rounded-3xl border border-[#E8E5DF] bg-white shadow-sm">
+              <div className="relative w-full overflow-hidden rounded-3xl border border-[#E8E5DF] bg-white shadow-sm">
                 <div
-                  className="flex transition-transform duration-500 ease-out"
+                  className="flex w-full transition-transform duration-500 ease-out"
                   style={{ transform: `translateX(-${safeSlide * 100}%)` }}
                 >
                   {carouselProducts.map((item) => (
-                    <div key={item.id} className="w-full shrink-0">
-                      <div className="grid items-center sm:grid-cols-12">
+                    <div key={item.id} className="w-full min-w-0 shrink-0">
+                      <div className="grid min-w-0 items-center sm:grid-cols-12">
                         <Link
                           to={`/products/${item.id}`}
-                          className="relative aspect-square overflow-hidden bg-[#FAF9F6] sm:col-span-6"
+                          className="relative aspect-[4/3] w-full overflow-hidden bg-[#FAF9F6] sm:col-span-6 sm:aspect-square"
                         >
                           <ProductArtwork product={item} className="h-full w-full" />
-                          <span className="absolute top-3 left-3 rounded-full border border-[#E8E5DF] bg-white px-2.5 py-1 text-[11px] font-semibold text-[#252525] shadow-2xs">
+                          <span className="absolute top-3 left-3 max-w-[calc(100%-1.5rem)] truncate rounded-full border border-[#E8E5DF] bg-white px-2.5 py-1 text-[11px] font-semibold text-[#252525] shadow-2xs">
                             {item.category || "Featured"}
                           </span>
                         </Link>
 
-                        <div className="flex flex-col justify-between p-6 sm:col-span-6">
-                          <div>
-                            <div className="flex items-center gap-1 text-amber-500">
-                              <StarIcon className="h-4 w-4" />
+                        <div className="flex min-w-0 flex-col justify-between p-4 sm:col-span-6 sm:p-6">
+                          <div className="min-w-0">
+                            <div className="flex flex-wrap items-center gap-1.5 text-amber-500">
+                              <StarIcon className="h-4 w-4 shrink-0" />
                               <span className="text-xs font-bold text-[#252525]">
                                 {(item.rating ?? 4.7).toFixed(1)}
                               </span>
@@ -152,24 +152,24 @@ function HomePage() {
 
                             <Link
                               to={`/products/${item.id}`}
-                              className="mt-3 block font-display text-xl font-extrabold text-[#252525] transition hover:text-[#FF6B4A] line-clamp-2"
+                              className="mt-2.5 block break-words font-display text-lg font-extrabold text-[#252525] transition hover:text-[#FF6B4A] sm:mt-3 sm:text-xl"
                             >
                               {item.name}
                             </Link>
 
-                            <p className="mt-2 line-clamp-3 text-xs leading-relaxed text-[#737373]">
+                            <p className="mt-2 line-clamp-3 break-words text-xs leading-relaxed text-[#737373]">
                               {item.description ||
                                 "Curated everyday essential crafted for durability and style."}
                             </p>
                           </div>
 
-                          <div className="mt-6 flex items-center justify-between border-t border-[#E8E5DF] pt-4">
-                            <span className="font-display text-2xl font-extrabold text-[#252525]">
+                          <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-[#E8E5DF] pt-3 sm:mt-6 sm:pt-4">
+                            <span className="font-display text-xl font-extrabold text-[#252525] sm:text-2xl">
                               {formatPrice(item.price)}
                             </span>
                             <Link
                               to={`/products/${item.id}`}
-                              className="inline-flex items-center gap-1.5 rounded-xl bg-[#FF6B4A] px-4 py-2 text-xs font-bold text-white transition hover:bg-[#E95738]"
+                              className="inline-flex min-h-[38px] items-center gap-1.5 rounded-xl bg-[#FF6B4A] px-3.5 py-2 text-xs font-bold text-white transition hover:bg-[#E95738] sm:px-4"
                             >
                               View Item
                               <ArrowRightIcon className="h-3.5 w-3.5" />
@@ -183,8 +183,8 @@ function HomePage() {
 
                 {/* Prev / Next arrows & Dots */}
                 {totalSlides > 1 && (
-                  <div className="flex items-center justify-between border-t border-[#E8E5DF] bg-[#FAF9F6] px-4 py-2.5">
-                    <div className="flex items-center gap-1.5">
+                  <div className="flex items-center justify-between gap-2 border-t border-[#E8E5DF] bg-[#FAF9F6] px-3 py-2.5 sm:px-4">
+                    <div className="flex flex-wrap items-center gap-1.5">
                       {carouselProducts.map((item, idx) => (
                         <button
                           key={item.id}
@@ -193,19 +193,19 @@ function HomePage() {
                           aria-label={`Go to slide ${idx + 1}`}
                           className={`h-2 rounded-full transition-all ${
                             idx === safeSlide
-                              ? "w-6 bg-[#FF6B4A]"
+                              ? "w-5 bg-[#FF6B4A] sm:w-6"
                               : "w-2 bg-[#E8E5DF] hover:bg-[#737373]"
                           }`}
                         />
                       ))}
                     </div>
 
-                    <div className="flex items-center gap-1.5">
+                    <div className="flex shrink-0 items-center gap-1.5">
                       <button
                         type="button"
                         onClick={prevSlide}
                         aria-label="Previous product"
-                        className="rounded-lg border border-[#E8E5DF] bg-white px-2.5 py-1 text-xs font-bold text-[#252525] transition hover:bg-[#EDEAE4]"
+                        className="inline-flex min-h-[34px] min-w-[34px] items-center justify-center rounded-lg border border-[#E8E5DF] bg-white px-2.5 py-1 text-xs font-bold text-[#252525] transition hover:bg-[#EDEAE4]"
                       >
                         ←
                       </button>
@@ -213,7 +213,7 @@ function HomePage() {
                         type="button"
                         onClick={nextSlide}
                         aria-label="Next product"
-                        className="rounded-lg border border-[#E8E5DF] bg-white px-2.5 py-1 text-xs font-bold text-[#252525] transition hover:bg-[#EDEAE4]"
+                        className="inline-flex min-h-[34px] min-w-[34px] items-center justify-center rounded-lg border border-[#E8E5DF] bg-white px-2.5 py-1 text-xs font-bold text-[#252525] transition hover:bg-[#EDEAE4]"
                       >
                         →
                       </button>
